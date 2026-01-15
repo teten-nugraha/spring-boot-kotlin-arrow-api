@@ -1,0 +1,22 @@
+# src/main/resources/application.yml
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/kotlin-arrow
+    username: root
+    password: root
+  jpa:
+    hibernate:
+      ddl-auto: update  # For dev; use migrations in prod
+    properties:
+      hibernate:
+        format_sql: true
+  jackson:
+    default-property-inclusion: non_null
+server:
+  port: 8080
+security:
+  jwt:
+    issuer: demo-api
+    secret: change-this-very-long-secret-at-least-256-bits
+    access-exp-minutes: 30
+    refresh-exp-days: 14
